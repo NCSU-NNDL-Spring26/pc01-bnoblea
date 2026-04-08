@@ -23,13 +23,15 @@ class MLP_Advanced(nn.Module):
         super(MLP_Advanced, self).__init__()
 
         ### <--- START OF YOUR CODE
-
         self.network = nn.Sequential(
             nn.Linear(input_dim, 64),
             nn.ReLU(),
+            nn.Dropout(p=0.2),
+            nn.Linear(64, 64),
+            nn.ReLU(),
+            nn.Dropout(p=0.2),
             nn.Linear(64, output_dim)
         )
-
         ### END OF YOUR CODE --->
 
     def forward(self, x):
@@ -47,7 +49,8 @@ def loss_Advanced(device):
     
     ### <--- START OF YOUR CODE
 
-    loss = nn.CrossEntropyLoss()
+    weights = torch.tensor([1.0, 4.0, 4.0, 1.0], dtype=torch.float).to(device)
+    loss = nn.CrossEntropyLoss(weight=weights)
 
     ### END OF YOUR CODE --->
 
